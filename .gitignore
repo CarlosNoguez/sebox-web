@@ -1,0 +1,9 @@
+# Lo arma el workflow al publicar: no se sube.
+descargas/
+# Nunca subir instaladores, claves ni certificados a mano.
+*.exe
+*.sebox-key
+*.pfx
+*.p12
+Thumbs.db
+.DS_Store

@@ -1,0 +1,101 @@
+# Publica la página en GitHub Pages.
+# - Al hacer push a main, al publicarse una release (la crea el repo del programa con un token) o a mano.
+# - Agrega el instalador de la última release ESTABLE de ESTE repo: las pre-releases no salen.
+# - Sin instalador, el botón queda en "Próximamente". Sin video, se quita su bloque.
+# Requisito: Settings › Pages › Source = "GitHub Actions".
+name: Página
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published, edited, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  armar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copiar el sitio
+        run: |
+          set -euo pipefail
+          mkdir -p _sitio
+          cp index.html 404.html styles.css favicon.svg .nojekyll _sitio/
+          if [ -d media ]; then cp -r media _sitio/; fi
+          find _sitio -name '*.md' -delete
+
+      - name: Instalador de la última versión estable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p _sitio/descargas
+          tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName 2>/dev/null || true)
+          if [ -n "$tag" ] && gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern 'SeBox-*-setup.exe' --dir _sitio/descargas; then
+            f=$(ls _sitio/descargas/SeBox-*-setup.exe | head -1)
+            mv "$f" _sitio/descargas/SeBox-setup.exe
+            hash=$(sha256sum _sitio/descargas/SeBox-setup.exe | cut -d' ' -f1)
+            echo "$hash  SeBox-setup.exe" > _sitio/descargas/SeBox-setup.exe.sha256
+            # El hash tiene que coincidir con el que publicó el repo del programa.
+            if gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern 'SeBox-*-setup.exe.sha256' --dir /tmp/sha 2>/dev/null; then
+              esperado=$(cut -d' ' -f1 /tmp/sha/*.sha256 | tr 'A-F' 'a-f')
+              [ "$esperado" = "$hash" ] || { echo "::error::El SHA-256 del instalador no coincide con el de la release"; exit 1; }
+            fi
+            ver="${tag#v}"
+            sed -i "s/{{VERSION}}/$ver/g; s/{{SHA256}}/$hash/g" _sitio/index.html
+            echo "Instalador de $tag, SHA-256 $hash"
+          else
+            echo "::warning::No hay una release estable con instalador: el botón de descarga queda en 'Próximamente'."
+            sed -i 's#href="descargas/SeBox-setup.exe" class="btn btn-primary" download>Descargar el instalador<#href="\#ediciones" class="btn btn-secondary" aria-disabled="true">Próximamente<#' _sitio/index.html
+            sed -i 's/{{VERSION}}//g; s#<p class="hash"[^<]*{{SHA256}}</p>##' _sitio/index.html
+          fi
+
+      - name: Video
+        run: |
+          if [ ! -f _sitio/media/sebox-camara-07.mp4 ]; then
+            echo "::notice::Sin video: se quita su bloque."
+            sed -i '/<!-- VIDEO:INICIO/,/<!-- VIDEO:FIN -->/d' _sitio/index.html
+          fi
+
+      - name: Marcadores sin completar
+        run: |
+          if grep -nE '\[(PRECIO|TITULAR|EMAIL)\]|\{\{[A-Z0-9]+\}\}' _sitio/*.html; then
+            if [ "${{ vars.SEBOX_PUBLICO }}" = "si" ]; then
+              echo "::error::Quedan marcadores sin completar y SEBOX_PUBLICO=si."
+              exit 1
+            fi
+            echo "::warning::Quedan marcadores sin completar. Se publica igual porque SEBOX_PUBLICO no es 'si'."
+          fi
+
+      - name: Enlaces internos
+        run: |
+          set -euo pipefail
+          for id in $(grep -oE 'href="#[A-Za-z0-9_-]+"' _sitio/index.html | sed 's/href="#//; s/"//' | sort -u); do
+            grep -q "id=\"$id\"" _sitio/index.html || { echo "::error::Enlace a #$id sin destino"; exit 1; }
+          done
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _sitio
+
+  publicar:
+    needs: armar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
