@@ -7,3 +7,10 @@ descargas/
 *.p12
 Thumbs.db
 .DS_Store
+
+# El video original exportado, con el nombre largo.
+media/SeBox *.mp4
+
+# hasta rehacer el video
+media/sebox-demo.mp4
+media/sebox-demo.jpg

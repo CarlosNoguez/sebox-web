@@ -2,7 +2,41 @@
    Tokens y estilos tomados del sistema de diseño Clarika (el mismo que usa el canvas de Design).
    Si cambia el sistema de diseño, actualizar este archivo. */
 
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/manrope-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/manrope-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('fonts/manrope-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/manrope-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('fonts/manrope-800.woff2') format('woff2');
+}
 
 :root {
   --clr-teal: #34CFBE;
@@ -89,3 +123,77 @@ a.card:hover { border-color: var(--t-border); transform: translateY(-4px); }
 .video { width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--w-subtle); background: #03080F; display: block; }
 
 .hash { font-family: ui-monospace, Consolas, monospace; font-size: 12px; word-break: break-all; color: rgba(255,255,255,0.5); }
+
+/* ---- 2.3.1: navegación, idioma, ventana de ejemplo interactiva ---- */
+.sr { position: absolute; left: -9999px; }
+.nav { position: sticky; top: 0; z-index: 5; background: rgba(0,0,0,0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.07); }
+.nav-in { max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+.brand:hover { color: #fff; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px; font-weight: 600; }
+.nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; }
+.nav-links a:hover { color: #fff; }
+.nav-end { display: flex; align-items: center; gap: 14px; }
+.btn-sm { padding: 10px 22px; font-size: 15px; box-shadow: none; }
+.lang { display: inline-flex; border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 3px; }
+.lang button { font: 700 12px/1 var(--font-sans); letter-spacing: 0.1em; color: rgba(255,255,255,0.6); background: transparent; border: 0; border-radius: 999px; padding: 7px 11px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: #34CFBE; color: var(--clr-teal-ink); }
+.lang button:hover:not([aria-pressed="true"]) { color: #fff; }
+
+.hero { background: linear-gradient(160deg,#060e18 0%,#03080f 45%,#000 100%); position: relative; overflow: hidden; }
+.hero-glow { position: absolute; left: -120px; top: -120px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle,rgba(52,207,190,0.12),rgba(52,207,190,0) 70%); pointer-events: none; }
+.hero-in { max-width: 1200px; margin: 0 auto; padding: 112px 24px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; position: relative; }
+.hero-text { flex: 1 1 520px; min-width: 0; }
+
+.card .t-card-title { margin: 0; }
+.card .t-card-body { margin: 10px 0 0; }
+.pad24 { padding: 24px; } .pad28 { padding: 28px; } .pad32 { padding: 32px; }
+.plan { display: flex; flex-direction: column; gap: 16px; }
+.plan .t-card-body { margin: 0; }
+.plan-pro { border-color: rgba(52,207,190,0.3); background: rgba(52,207,190,0.04); }
+.price { color: #fff; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; }
+.bullet { display: flex; gap: 12px; }
+.bullet .t-card-body { margin: 0; }
+.stat-l { color: #fff; font-weight: 600; }
+
+.demo { flex: 1 1 400px; min-width: 0; padding: 28px; transition: border-color 400ms var(--ease), box-shadow 400ms var(--ease); }
+.pill { border-radius: 999px; padding: 4px 10px; color: #34CFBE; border: 1px solid rgba(52,207,190,0.3); transition: color 300ms, border-color 300ms, background 300ms; }
+.tiles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-bottom: 20px; }
+.tile { border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 16px; transition: border-color 400ms var(--ease), background 400ms var(--ease); }
+.tile-k { font-size: 12px; color: rgba(255,255,255,0.5); }
+.tile-v { color: #fff; font-weight: 700; font-size: 18px; }
+.log { list-style: none; margin: 0 0 20px; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,0.07); font-size: 13px; line-height: 1.7; min-height: 82px; }
+.log li { opacity: 0; transform: translateY(6px); transition: opacity 350ms var(--ease), transform 350ms var(--ease); }
+.log li.in { opacity: 1; transform: none; }
+.demo-btn { flex: 1; justify-content: center; padding: 14px; box-shadow: none; }
+.demo-btn:disabled { opacity: 0.35; cursor: default; transform: none; }
+.demo-btn.btn-primary:not(:disabled) { box-shadow: var(--glow-primary); }
+
+.demo[data-state="reviewing"] .pill { color: #f5c26b; border-color: rgba(245,194,107,0.4); }
+.demo[data-state="reviewing"] .tile { animation: sebox-pulse 900ms ease-in-out infinite; }
+.demo[data-state="unlocked"] { border-color: rgba(52,207,190,0.35); }
+.demo[data-state="unlocked"] .pill { color: var(--clr-teal-ink); background: #34CFBE; border-color: #34CFBE; }
+.demo[data-state="unlocked"] .tile { border-color: rgba(52,207,190,0.25); background: rgba(52,207,190,0.04); }
+.demo.flash { animation: sebox-flash 700ms var(--ease); }
+@keyframes sebox-pulse { 50% { border-color: rgba(245,194,107,0.35); } }
+@keyframes sebox-flash { 0% { box-shadow: 0 0 0 0 rgba(52,207,190,0.55); } 100% { box-shadow: 0 0 0 18px rgba(52,207,190,0); } }
+
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .hero-in { padding: 72px 20px 64px; }
+}
+
+/* Botones de Free y Pro: pegados abajo y a la misma altura en las dos tarjetas. */
+.plan .btn { margin-top: auto; width: 100%; justify-content: center; }
+
+/* Cifras de las pruebas, con enlace a pruebas.html. */
+.stat-link { display: block; text-decoration: none; border-radius: 16px; padding: 12px; margin: -12px; transition: background 200ms var(--ease); }
+.stat-link:hover { background: rgba(52,207,190,0.06); }
+.stat-more { margin-top: 8px; font-size: 14px; font-weight: 700; color: #34CFBE; }
+.back { color: rgba(255,255,255,0.6); text-decoration: none; font-weight: 600; font-size: 15px; }
+.back:hover { color: #fff; }
+.front { position: relative; }
+.front-n { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; color: #34CFBE; line-height: 1; margin-bottom: 14px; }
+
+/* Que el menú fijo no tape el título al saltar a una sección. */
+[id] { scroll-margin-top: 96px; }

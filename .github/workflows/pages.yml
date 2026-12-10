@@ -31,7 +31,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _sitio
-          cp index.html 404.html styles.css favicon.svg .nojekyll _sitio/
+          cp index.html pruebas.html i18n.js 404.html styles.css favicon.ico favicon-32.png apple-touch-icon.png sebox-icon.png .nojekyll _sitio/
+          mkdir -p _sitio/fonts
+          cp fonts/*.woff2 fonts/OFL.txt _sitio/fonts/
           if [ -d media ]; then cp -r media _sitio/; fi
           find _sitio -name '*.md' -delete
 
@@ -63,7 +65,7 @@ jobs:
 
       - name: Video
         run: |
-          if [ ! -f _sitio/media/sebox-camara-07.mp4 ]; then
+          if [ ! -f _sitio/media/sebox-demo.mp4 ]; then
             echo "::notice::Sin video: se quita su bloque."
             sed -i '/<!-- VIDEO:INICIO/,/<!-- VIDEO:FIN -->/d' _sitio/index.html
           fi
@@ -81,8 +83,10 @@ jobs:
       - name: Enlaces internos
         run: |
           set -euo pipefail
-          for id in $(grep -oE 'href="#[A-Za-z0-9_-]+"' _sitio/index.html | sed 's/href="#//; s/"//' | sort -u); do
-            grep -q "id=\"$id\"" _sitio/index.html || { echo "::error::Enlace a #$id sin destino"; exit 1; }
+          for page in _sitio/index.html _sitio/pruebas.html; do
+            for id in $(grep -oE 'href="#[A-Za-z0-9_-]+"' "$page" | sed 's/href="#//; s/"//' | sort -u); do
+              grep -q "id=\"$id\"" "$page" || { echo "::error::Enlace a #$id sin destino en $page"; exit 1; }
+            done
           done
 
       - uses: actions/configure-pages@v5

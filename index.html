@@ -3,197 +3,207 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SeBox — pruebe lo dudoso sin entregarle la PC</title>
-<meta name="description" content="SeBox corta la red, encierra el programa en una cuenta de prueba y, al terminar, deshace lo que intentó dejar instalado. Para Windows 10 y 11. La protección es gratis.">
+<title data-i18n="meta.title">SeBox — pruebe lo dudoso sin entregarle la PC</title>
+<meta name="description" data-i18n-content="meta.description" content="SeBox abre lo que no conoce en una cuenta de prueba, separada de la suya, y al terminar deshace lo que intentó dejar instalado. Para Windows 10 y 11. La protección es gratis.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SeBox — pruebe lo dudoso sin entregarle la PC">
-<meta property="og:description" content="Contención reversible para Windows 10 y 11. Sin nube, sin cuenta.">
+<meta property="og:title" data-i18n-content="meta.title" content="SeBox — pruebe lo dudoso sin entregarle la PC">
+<meta property="og:description" data-i18n-content="meta.og" content="Modo prueba para Windows 10 y 11. Sin nube, sin cuenta.">
+<meta property="og:image" content="sebox-icon.png">
 <meta property="og:locale" content="es_AR">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#inicio">Saltar al contenido</a>
+<a class="skip" href="#inicio" data-i18n="nav.skip">Saltar al contenido</a>
 
-<nav style="position:sticky;top:0;z-index:5;background:rgba(0,0,0,0.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.07)" aria-label="Principal">
-<div style="max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:24px;justify-content:space-between">
-<a href="#inicio" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:20px;letter-spacing:-0.02em">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34CFBE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>SeBox</a>
-<div style="display:flex;flex-wrap:wrap;gap:20px;font-size:15px;font-weight:600">
-<a href="#problema" style="color:rgba(255,255,255,0.7);text-decoration:none">El problema</a>
-<a href="#como" style="color:rgba(255,255,255,0.7);text-decoration:none">Cómo funciona</a>
-<a href="#quien" style="color:rgba(255,255,255,0.7);text-decoration:none">Para quién</a>
-<a href="#ediciones" style="color:rgba(255,255,255,0.7);text-decoration:none">Free y Pro</a>
+<nav class="nav" data-i18n-aria="nav.aria" aria-label="Principal">
+<div class="nav-in">
+<a href="#inicio" class="brand"><img src="sebox-icon.png" width="28" height="28" alt="">SeBox</a>
+<div class="nav-links">
+<a href="#problema" data-i18n="nav.problem">El problema</a>
+<a href="#como" data-i18n="nav.how">Cómo funciona</a>
+<a href="#quien" data-i18n="nav.who">Para quién</a>
+<a href="#ediciones" data-i18n="nav.editions">Free y Pro</a>
 </div>
-<a href="#descargar" class="btn btn-primary" style="padding:10px 22px;font-size:15px;box-shadow:none">Descargar gratis</a>
+<div class="nav-end">
+<div class="lang" role="group" data-i18n-aria="nav.lang" aria-label="Idioma">
+<button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button>
+<button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+</div>
+<a href="#descargar" class="btn btn-primary btn-sm" data-i18n="nav.download">Descargar gratis</a>
+</div>
 </div>
 </nav>
 
 <main>
-<header id="inicio" style="background:linear-gradient(160deg,#060e18 0%,#03080f 45%,#000 100%);position:relative;overflow:hidden">
-<div aria-hidden="true" style="position:absolute;left:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(52,207,190,0.12),rgba(52,207,190,0) 70%);pointer-events:none"></div>
-<div style="max-width:1200px;margin:0 auto;padding:112px 24px 96px;display:flex;flex-wrap:wrap;gap:48px;align-items:center;position:relative">
-<div style="flex:1 1 520px;min-width:0">
-<div class="t-eyebrow">Contención reversible para Windows 10 y 11</div>
-<h1 class="t-hero" style="margin:20px 0 24px">Pruebe lo dudoso sin entregarle la PC.</h1>
-<p class="t-subtitle" style="max-width:560px;margin:0 0 36px;font-size:18px">SeBox corta la red, encierra el programa en una cuenta de prueba y, al terminar, deshace lo que intentó dejarle instalado. Usted ve qué hizo y decide qué se queda.</p>
+<header id="inicio" class="hero">
+<div aria-hidden="true" class="hero-glow"></div>
+<div class="hero-in">
+<div class="hero-text">
+<div class="t-eyebrow" data-i18n="hero.eyebrow">Modo prueba para Windows 10 y 11</div>
+<h1 class="t-hero" style="margin:20px 0 24px" data-i18n="hero.title">Pruebe lo dudoso sin entregarle la PC.</h1>
+<p class="t-subtitle" style="max-width:560px;margin:0 0 36px;font-size:18px" data-i18n="hero.lead">SeBox abre lo que no conoce en una cuenta de prueba, separada de la suya, y al terminar deshace lo que intentó dejarle instalado. Usted ve qué hizo y decide qué se queda.</p>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
-<a href="#descargar" class="btn btn-primary">Descargar SeBox Free</a>
-<a href="#como" class="btn btn-secondary">Ver cómo funciona</a>
+<a href="#descargar" class="btn btn-primary" data-i18n="hero.cta">Descargar SeBox Free</a>
+<a href="#como" class="btn btn-secondary" data-i18n="hero.cta2">Ver cómo funciona</a>
 </div>
-<p style="margin:28px 0 0;font-size:13px;color:rgba(255,255,255,0.5)">El programa no usa nube ni cuenta, y no envía nada a ningún sitio.</p>
+<p style="margin:28px 0 0;font-size:13px;color:rgba(255,255,255,0.5)" data-i18n="hero.privacy">El programa no usa nube ni cuenta, y no envía nada a ningún sitio.</p>
 </div>
-<div class="card" style="flex:1 1 400px;min-width:0;padding:28px" role="img" aria-label="Ilustración de la ventana de SeBox durante una sesión, con datos de ejemplo">
+
+<!-- Ventana de ejemplo: Bloquear y Desbloquear cambian el estado (script al final). -->
+<div class="card demo" id="demo" data-state="locked">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-<span style="color:#fff;font-weight:700">SeBox Pro</span>
-<span class="t-pill" style="color:#34CFBE;border:1px solid rgba(52,207,190,0.3);border-radius:999px;padding:4px 10px">Sesión activa</span>
+<span style="color:#fff;font-weight:700;display:flex;align-items:center;gap:8px"><img src="sebox-icon.png" width="20" height="20" alt="">SeBox</span>
+<span class="t-pill pill" id="demo-pill" data-i18n="demo.locked.pill">Sesión activa</span>
 </div>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px">
-<div style="border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:16px"><div style="font-size:12px;color:rgba(255,255,255,0.5)">Red</div><div style="color:#fff;font-weight:700;font-size:18px">Cortada</div></div>
-<div style="border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:16px"><div style="font-size:12px;color:rgba(255,255,255,0.5)">Aislados</div><div style="color:#fff;font-weight:700;font-size:18px">2 programas</div></div>
-<div style="border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:16px"><div style="font-size:12px;color:rgba(255,255,255,0.5)">Bloqueos</div><div style="color:#fff;font-weight:700;font-size:18px">14 intentos</div></div>
-<div style="border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:16px"><div style="font-size:12px;color:rgba(255,255,255,0.5)">Punto de recuperación</div><div style="color:#fff;font-weight:700;font-size:18px">Tomado</div></div>
+<div class="tiles">
+<div class="tile"><div class="tile-k" data-i18n="demo.k1">Red</div><div class="tile-v" id="demo-v1" data-i18n="demo.locked.v1">Cortada</div></div>
+<div class="tile"><div class="tile-k" id="demo-k2" data-i18n="demo.locked.k2">Aislados</div><div class="tile-v" id="demo-v2" data-i18n="demo.locked.v2">3 archivos</div></div>
+<div class="tile"><div class="tile-k" id="demo-k3" data-i18n="demo.locked.k3">Bloqueos</div><div class="tile-v" id="demo-v3" data-i18n="demo.locked.v3">14 intentos</div></div>
+<div class="tile"><div class="tile-k" id="demo-k4" data-i18n="demo.locked.k4">Punto de recuperación</div><div class="tile-v" id="demo-v4" data-i18n="demo.locked.v4">Tomado</div></div>
 </div>
-<div style="font-size:13px;line-height:1.7;border-top:1px solid rgba(255,255,255,0.07);padding-top:16px;margin-bottom:20px">
-<div>juego.exe intentó conectarse a 203.0.113.7:443 — cortado</div>
-<div>juego.exe intentó crear una tarea al iniciar sesión — frenada</div>
-<div>setup.exe intentó abrir PowerShell — bloqueado</div>
+<ul class="log" id="demo-log" aria-live="polite">
+<li data-i18n="demo.locked.l1">factura_marzo.pdf.exe intentó conectarse a 203.0.113.7:443 — cortado</li>
+<li data-i18n="demo.locked.l2">plugin.exe intentó crear una tarea al iniciar sesión — frenada</li>
+<li data-i18n="demo.locked.l3">presupuesto.xlsm intentó abrir PowerShell — bloqueado</li>
+</ul>
+<div style="display:flex;gap:12px">
+<button type="button" class="btn btn-secondary demo-btn" id="demo-lock" disabled data-i18n="demo.lock">Bloquear</button>
+<button type="button" class="btn btn-primary demo-btn" id="demo-unlock" data-i18n="demo.unlock">Desbloquear</button>
 </div>
-<div style="display:flex;gap:12px" aria-hidden="true">
-<span class="btn btn-secondary" style="flex:1;justify-content:center;padding:14px;cursor:default">Bloquear</span>
-<span class="btn btn-primary" style="flex:1;justify-content:center;padding:14px;box-shadow:none;cursor:default">Desbloquear</span>
-</div>
-<p style="margin:12px 0 0;font-size:12px;color:rgba(255,255,255,0.45)">Ilustración. Los datos son de ejemplo.</p>
 </div>
 </div>
 </header>
 
 <section id="problema" class="wrap">
-<div class="t-eyebrow">El problema</div>
-<h2 class="t-h2" style="margin:16px 0 40px;max-width:760px">Todos abrimos cosas que no deberíamos. Las opciones de hoy no ayudan.</h2>
+<div class="t-eyebrow" data-i18n="problem.eyebrow">El problema</div>
+<h2 class="t-h2" style="margin:16px 0 40px;max-width:800px" data-i18n="problem.title">No siempre se nota si un archivo es peligroso. Y las opciones de hoy no ayudan.</h2>
 <div class="grid g260">
-<div class="card" style="padding:28px"><h3 class="t-card-title" style="margin:0">"El antivirus no encontró nada"</h3><p class="t-card-body" style="margin:12px 0 0">No es lo mismo que "es seguro". Lo nuevo, lo empaquetado y lo que espera a tener Internet pasa de largo.</p></div>
-<div class="card" style="padding:28px"><h3 class="t-card-title" style="margin:0">Una máquina virtual es pesada</h3><p class="t-card-body" style="margin:12px 0 0">Instalarla, mantenerla y pasar archivos de un lado a otro lleva tiempo. Casi nadie la usa para un mod o un instalador.</p></div>
-<div class="card" style="padding:28px"><h3 class="t-card-title" style="margin:0">Windows Sandbox lo olvida todo</h3><p class="t-card-body" style="margin:12px 0 0">Requiere Windows Pro y al cerrarlo se pierde lo que hizo. No sirve para un juego que quiere seguir usando.</p></div>
-<div class="card" style="padding:28px"><h3 class="t-card-title" style="margin:0">Lo peor llega después</h3><p class="t-card-body" style="margin:12px 0 0">El daño real es lo que queda: una tarea programada, un servicio, una DLL al lado de su juego, una cola que espera la red.</p></div>
+<div class="card pad28"><h3 class="t-card-title" data-i18n="problem.c1.t">«El antivirus no encontró nada»</h3><p class="t-card-body" data-i18n="problem.c1.b">No es lo mismo que «es seguro». Lo nuevo, lo empaquetado y lo que espera a tener Internet pasa de largo.</p></div>
+<div class="card pad28"><h3 class="t-card-title" data-i18n="problem.c2.t">Una máquina virtual es pesada</h3><p class="t-card-body" data-i18n="problem.c2.b">Instalarla, mantenerla y pasar archivos de un lado a otro lleva tiempo. Casi nadie la usa para revisar un adjunto o un instalador.</p></div>
+<div class="card pad28"><h3 class="t-card-title" data-i18n="problem.c3.t">Windows Sandbox lo olvida todo</h3><p class="t-card-body" data-i18n="problem.c3.b">Requiere Windows Pro, Enterprise o Education, y al cerrarlo se pierde todo. Si hizo cambios y quiere conservarlos, no puede.</p></div>
+<div class="card pad28"><h3 class="t-card-title" data-i18n="problem.c4.t">Lo peor llega después</h3><p class="t-card-body" data-i18n="problem.c4.b">El daño real es lo que queda: una tarea programada, un servicio, una DLL escondida al lado de un programa, algo que espera a que vuelva Internet.</p></div>
 </div>
 </section>
 
 <section id="como" class="band">
 <div class="wrap">
-<div class="t-eyebrow">Cómo funciona</div>
-<h2 class="t-h2" style="margin:16px 0 48px;max-width:760px">Dos botones. Todo lo demás lo hace SeBox.</h2>
+<div class="t-eyebrow" data-i18n="how.eyebrow">Cómo funciona</div>
+<h2 class="t-h2" style="margin:16px 0 48px;max-width:760px" data-i18n="how.title">Dos botones. Todo lo demás lo hace SeBox.</h2>
 <div class="grid g300">
-<div class="card" style="padding:32px"><div class="big" aria-hidden="true">1</div><h3 class="t-card-title" style="margin:8px 0 12px">Bloquear</h3><p class="t-card-body" style="margin:0">Corta toda la red, bloquea terminales y las herramientas que podrían desarmar el bloqueo, toma una foto del sistema y un punto de recuperación.</p></div>
-<div class="card" style="padding:32px"><div class="big" aria-hidden="true">2</div><h3 class="t-card-title" style="margin:8px 0 12px">Probar</h3><p class="t-card-body" style="margin:0">Haga doble clic como siempre. Lo que no está instalado se abre solo en una cuenta de prueba que no puede leer sus documentos ni su navegador.</p></div>
-<div class="card" style="padding:32px"><div class="big" aria-hidden="true">3</div><h3 class="t-card-title" style="margin:8px 0 12px">Desbloquear</h3><p class="t-card-body" style="margin:0">Cierra lo que quedó vivo, cancela tareas, servicios y arranques nuevos, le muestra qué se creó y recién entonces devuelve Internet.</p></div>
+<div class="card pad32"><div class="big" aria-hidden="true">1</div><h3 class="t-card-title" style="margin:8px 0 12px" data-i18n="how.s1.t">Bloquear</h3><p class="t-card-body" data-i18n="how.s1.b">Toma una foto del sistema y un punto de recuperación, y bloquea los intérpretes y las herramientas que podrían desarmar el bloqueo. Usted elige si además corta la red: es lo recomendado, porque así nada sale de su PC.</p></div>
+<div class="card pad32"><div class="big" aria-hidden="true">2</div><h3 class="t-card-title" style="margin:8px 0 12px" data-i18n="how.s2.t">Probar</h3><p class="t-card-body" data-i18n="how.s2.b">Abra el archivo con doble clic, como siempre. Lo que no está instalado se abre solo en una cuenta de prueba que no ve sus documentos ni su navegador.</p></div>
+<div class="card pad32"><div class="big" aria-hidden="true">3</div><h3 class="t-card-title" style="margin:8px 0 12px" data-i18n="how.s3.t">Desbloquear</h3><p class="t-card-body" data-i18n="how.s3.b">Cierra los programas que quedaron abiertos, cancela las tareas, servicios y arranques nuevos y le muestra qué se creó. Usted decide qué conservar, qué mandar a cuarentena y qué borrar.</p></div>
 </div>
-<!-- VIDEO:INICIO (el workflow borra este bloque si falta media/sebox-camara-07.mp4) -->
-<div style="margin-top:48px">
-<video class="video" controls preload="metadata" playsinline poster="media/sebox-camara-07.jpg">
-<source src="media/sebox-camara-07.mp4" type="video/mp4">
+<!-- VIDEO:INICIO (el workflow borra este bloque si falta media/sebox-demo.mp4) -->
+<figure style="margin:48px 0 0">
+<video class="video" controls preload="metadata" playsinline poster="media/sebox-demo.jpg" data-i18n-aria="how.video.aria" aria-label="Video: una sesión de SeBox">
+<source src="media/sebox-demo.mp4" type="video/mp4">
 </video>
-<p style="margin:12px 0 0;font-size:13px;color:rgba(255,255,255,0.5)">Cámara de pruebas 07: una sesión de SeBox en 30 segundos.</p>
-</div>
+<figcaption style="margin:12px 0 0;font-size:13px;color:rgba(255,255,255,0.5)" data-i18n="how.video.caption">Una sesión de SeBox en 25 segundos, con la red cortada: la forma más segura de probar.</figcaption>
+</figure>
 <!-- VIDEO:FIN -->
 </div>
 </section>
 
 <section class="wrap">
-<div class="t-eyebrow">Qué incluye</div>
-<h2 class="t-h2" style="margin:16px 0 48px;max-width:760px">Contención, limpieza y una explicación clara.</h2>
+<div class="t-eyebrow" data-i18n="features.eyebrow">Qué incluye</div>
+<h2 class="t-h2" style="margin:16px 0 48px;max-width:760px" data-i18n="features.title">Contención, limpieza y una explicación clara.</h2>
 <div class="grid g260">
-<div class="card" style="padding:24px"><h3 class="t-card-title" style="margin:0">Corte de red total</h3><p class="t-card-body" style="margin:8px 0 0">TCP, UDP, DNS, IPv4 e IPv6, comprobado cada 30 segundos.</p></div>
-<div class="card" style="padding:24px"><h3 class="t-card-title" style="margin:0">Cuenta de prueba</h3><p class="t-card-body" style="margin:8px 0 0">Usuario estándar, sin acceso a su perfil. Se puede vaciar al terminar.</p></div>
-<div class="card" style="padding:24px"><h3 class="t-card-title" style="margin:0">Intérpretes bloqueados</h3><p class="t-card-body" style="margin:8px 0 0">cmd, PowerShell, mshta, scripts y los atajos que usa el malware.</p></div>
-<div class="card" style="padding:24px"><h3 class="t-card-title" style="margin:0">Limpieza de arranques</h3><p class="t-card-body" style="margin:8px 0 0">Tareas, servicios, Run, BITS, COM y WMI creados en la sesión.</p></div>
-<div class="card" style="padding:24px"><h3 class="t-card-title" style="margin:0">Revisión con cuarentena</h3><p class="t-card-body" style="margin:8px 0 0">Nada se borra: conservar, cuarentena o volver a la versión anterior.</p></div>
-<div class="card" style="padding:24px"><h3 class="t-card-title" style="margin:0">Botón de pánico</h3><p class="t-card-body" style="margin:8px 0 0">Cierra todo y limpia aunque la ventana principal se cuelgue.</p></div>
-<div class="card" style="padding:24px"><h3 class="t-card-title" style="margin:0">Qué hizo, en orden</h3><p class="t-card-body" style="margin:8px 0 0">Línea de tiempo por programa: procesos, archivos, registro y red.</p></div>
-<div class="card" style="padding:24px"><h3 class="t-card-title" style="margin:0">Señales de peligro</h3><p class="t-card-body" style="margin:8px 0 0">"Intentó leer contraseñas del navegador", "cifró muchos archivos seguidos", "imitó una ventana de Windows".</p></div>
+<div class="card pad24"><h3 class="t-card-title" data-i18n="features.f1.t">Corte de red, si lo elige</h3><p class="t-card-body" data-i18n="features.f1.b">Recomendado: corta TCP, UDP, DNS, IPv4 e IPv6 mientras prueba. Si lo que prueba necesita Internet, puede dejarla abierta.</p></div>
+<div class="card pad24"><h3 class="t-card-title" data-i18n="features.f2.t">Cuenta de prueba</h3><p class="t-card-body" data-i18n="features.f2.b">Usuario estándar, sin acceso a su perfil. Al terminar, usted elige: conservarla como quedó o vaciarla para empezar limpia la próxima vez.</p></div>
+<div class="card pad24"><h3 class="t-card-title" data-i18n="features.f3.t">Intérpretes bajo control</h3><p class="t-card-body" data-i18n="features.f3.b">cmd, PowerShell, mshta y los scripts quedan bloqueados para lo que prueba. ¿Trabaja con un repositorio? La terminal aislada le muestra cada comando y solo lo ejecuta si usted lo aprueba.</p></div>
+<div class="card pad24"><h3 class="t-card-title" data-i18n="features.f4.t">Limpieza de arranques</h3><p class="t-card-body" data-i18n="features.f4.b">Tareas, servicios, Run, BITS, COM y WMI creados en la sesión.</p></div>
+<div class="card pad24"><h3 class="t-card-title" data-i18n="features.f5.t">Revisión con cuarentena</h3><p class="t-card-body" data-i18n="features.f5.b">Para cada archivo: conservar, volver a la versión anterior, cuarentena o borrar. Lo que está en cuarentena no puede ejecutarse; usted decide si lo restaura o lo borra.</p></div>
+<div class="card pad24"><h3 class="t-card-title" data-i18n="features.f6.t">Botón de pánico</h3><p class="t-card-body" data-i18n="features.f6.b">Cierra todo y limpia aunque la ventana principal se cuelgue.</p></div>
+<div class="card pad24"><h3 class="t-card-title" data-i18n="features.f7.t">Qué hizo, en orden</h3><p class="t-card-body" data-i18n="features.f7.b">Línea de tiempo por programa: procesos, archivos, registro y red.</p></div>
+<div class="card pad24"><h3 class="t-card-title" data-i18n="features.f8.t">Señales de peligro</h3><p class="t-card-body" data-i18n="features.f8.b">«Intentó leer contraseñas del navegador», «cifró muchos archivos seguidos», «imitó una ventana de Windows».</p></div>
 </div>
 </section>
 
 <section class="band">
 <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
 <div style="flex:1 1 440px;min-width:0">
-<div class="t-eyebrow">Probado contra un atacante</div>
-<h2 class="t-h2" style="margin:16px 0 20px">Lo atacamos antes de que lo ataquen.</h2>
-<p class="t-subtitle" style="margin:0">Cada versión pasa por SeBox Intruso, un probador que se porta como malware sin serlo: intenta salir a Internet, robar contraseñas, quedarse instalado, apagar defensas y engañar a SeBox. Lo que logra se anota como hueco y se corrige.</p>
+<div class="t-eyebrow" data-i18n="attack.eyebrow">Probado contra un atacante</div>
+<h2 class="t-h2" style="margin:16px 0 20px" data-i18n="attack.title">Lo atacamos antes de que lo ataquen.</h2>
+<p class="t-subtitle" style="margin:0" data-i18n="attack.body">Antes de publicarse, cada versión enfrenta ataques reales: técnicas de hacking ejecutadas de verdad, malware real, sobrecargas para intentar congelar la protección y ataques dirigidos diseñados con IA. Si algo pasa, se corrige y se vuelve a probar. La lista crece con cada versión, a medida que aparecen técnicas nuevas.</p>
+<a href="pruebas.html" class="btn btn-secondary" style="margin-top:28px" data-i18n="attack.cta">Cómo probamos SeBox</a>
 </div>
 <div style="flex:1 1 440px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
-<div><div class="stat" style="color:#34CFBE">139</div><div style="color:#fff;font-weight:600">ataques simulados</div></div>
-<div><div class="stat" style="color:#34CFBE">12</div><div style="color:#fff;font-weight:600">frentes: red, robo, escape, persistencia…</div></div>
-<div><div class="stat" style="color:#fff">0</div><div style="color:#fff;font-weight:600">conexiones a servidores de SeBox</div></div>
-<div><div class="stat" style="color:#fff">2</div><div style="color:#fff;font-weight:600">idiomas: español e inglés</div></div>
+<a class="stat-link" href="pruebas.html"><div class="stat" style="color:#34CFBE">151</div><div class="stat-l" data-i18n="attack.n1">técnicas reales de ataque</div><div class="stat-more" data-i18n="attack.more1">Ver cuáles →</div></a>
+<a class="stat-link" href="pruebas.html#frentes"><div class="stat" style="color:#34CFBE">13</div><div class="stat-l" data-i18n="attack.n2">frentes de ataque: red, robo de datos, sobrecarga…</div><div class="stat-more" data-i18n="attack.more2">Qué es cada uno →</div></a>
 </div>
 </div>
 </section>
 
 <section id="quien" class="wrap">
-<div class="t-eyebrow">Para quién</div>
-<h2 class="t-h2" style="margin:16px 0 48px;max-width:760px">Para quien no puede decir "no lo abro".</h2>
+<div class="t-eyebrow" data-i18n="who.eyebrow">Para quién</div>
+<h2 class="t-h2" style="margin:16px 0 48px;max-width:760px" data-i18n="who.title">Para quien no puede decir «no lo abro».</h2>
 <div class="grid g320">
-<div class="card" style="padding:28px"><h3 class="t-card-title" style="margin:0">Jugadores y modders</h3><p class="t-card-body" style="margin:10px 0 0">Mods, parches y juegos de fuentes dudosas. El juego corre, guarda sus partidas, y no se lleva su cuenta de Steam ni Discord.</p></div>
-<div class="card" style="padding:28px"><h3 class="t-card-title" style="margin:0">Desarrolladores</h3><p class="t-card-body" style="margin:10px 0 0">Herramientas de un repositorio desconocido, binarios de un issue, scripts de instalación. Avisa si algo tocó sus hooks de git o su .vscode.</p></div>
-<div class="card" style="padding:28px"><h3 class="t-card-title" style="margin:0">Soporte técnico y pymes</h3><p class="t-card-body" style="margin:10px 0 0">Revisar el adjunto que mandó un cliente o el instalador que pide un empleado, con un informe para guardar.</p></div>
-<div class="card" style="padding:28px"><h3 class="t-card-title" style="margin:0">Periodistas e investigadores</h3><p class="t-card-body" style="margin:10px 0 0">Documentos y archivos de fuentes que no conoce, abiertos sin exponer sus contactos ni su correo.</p></div>
-<div class="card" style="padding:28px"><h3 class="t-card-title" style="margin:0">Familias</h3><p class="t-card-body" style="margin:10px 0 0">El "instalador" que bajó un chico, abierto en una cuenta que no ve las fotos ni el banco de nadie.</p></div>
-<div class="card" style="padding:28px"><h3 class="t-card-title" style="margin:0">Docentes y laboratorios</h3><p class="t-card-body" style="margin:10px 0 0">Mostrar qué hace un programa dañino en una clase, con un registro ordenado de cada paso.</p></div>
+<div class="card pad28"><h3 class="t-card-title" data-i18n="who.c1.t">Oficinas y administración</h3><p class="t-card-body" data-i18n="who.c1.b">La factura que llegó por correo, el PDF de un proveedor nuevo, la planilla con macros o el plugin que pide instalar un cliente.</p></div>
+<div class="card pad28"><h3 class="t-card-title" data-i18n="who.c2.t">Desarrolladores</h3><p class="t-card-body" data-i18n="who.c2.b">Un repositorio desconocido, el binario de un issue, un script de instalación. Avisa si algo tocó sus hooks de git, su .vscode o sus paquetes de npm.</p></div>
+<div class="card pad28"><h3 class="t-card-title" data-i18n="who.c3.t">Soporte técnico y pymes</h3><p class="t-card-body" data-i18n="who.c3.b">Revisar el adjunto que mandó un cliente o el instalador que pide un empleado, con un informe para guardar.</p></div>
+<div class="card pad28"><h3 class="t-card-title" data-i18n="who.c4.t">Periodistas e investigadores</h3><p class="t-card-body" data-i18n="who.c4.b">Documentos y archivos de fuentes que no conoce, abiertos sin exponer sus contactos ni su correo.</p></div>
+<div class="card pad28"><h3 class="t-card-title" data-i18n="who.c5.t">Familias</h3><p class="t-card-body" data-i18n="who.c5.b">El «instalador» que bajó alguien de la casa, abierto en una cuenta que no ve las fotos ni el banco de nadie.</p></div>
+<div class="card pad28"><h3 class="t-card-title" data-i18n="who.c6.t">Docentes y laboratorios</h3><p class="t-card-body" data-i18n="who.c6.b">Mostrar qué hace un programa dañino en una clase, con un registro ordenado de cada paso.</p></div>
 </div>
 </section>
 
 <section style="max-width:1200px;margin:0 auto;padding:0 24px 96px">
 <div class="card" style="padding:40px;border-color:rgba(52,207,190,0.3)">
-<div class="t-eyebrow">Con honestidad</div>
-<h2 class="t-h2" style="margin:16px 0 24px;font-size:clamp(28px,3vw,40px)">Lo que SeBox no es.</h2>
+<div class="t-eyebrow" data-i18n="clear.eyebrow">Con claridad</div>
+<h2 class="t-h2" style="margin:16px 0 24px;font-size:clamp(28px,3vw,40px)" data-i18n="clear.title">Hasta dónde llega SeBox, y qué hacer si quiere más.</h2>
 <div class="grid g300" style="gap:20px">
-<div style="display:flex;gap:12px"><span class="dot"></span><p class="t-card-body" style="margin:0">No es un antivirus. No decide si algo es malicioso; que no haya visto nada no prueba que sea seguro.</p></div>
-<div style="display:flex;gap:12px"><span class="dot"></span><p class="t-card-body" style="margin:0">No resiste a un programa al que usted le da permisos de administrador.</p></div>
-<div style="display:flex;gap:12px"><span class="dot"></span><p class="t-card-body" style="margin:0">Reduce el riesgo, no lo elimina. Para lo más riesgoso, use una máquina virtual: SeBox también la prepara.</p></div>
+<div class="bullet"><span class="dot"></span><p class="t-card-body" data-i18n="clear.b1">SeBox contiene y le muestra qué pasó; no reemplaza a su antivirus. Escanea lo nuevo con Defender y le da su huella para consultarla en una base de datos de virus y saber más.</p></div>
+<div class="bullet"><span class="dot"></span><p class="t-card-body" data-i18n="clear.b2">Lo descargado sin firma no puede pedir permisos de administrador durante la sesión. Si usted se los da a un programa firmado, ese programa corre fuera del aislamiento, y SeBox se lo marca en el resumen.</p></div>
+<div class="bullet"><span class="dot"></span><p class="t-card-body" data-i18n="clear.b3">¿No se siente seguro con un archivo? SeBox le prepara Windows Sandbox o VirtualBox con un clic, para el aislamiento total.</p></div>
 </div>
 </div>
 </section>
 
 <section id="ediciones" class="band" style="border-bottom:0">
 <div class="wrap">
-<div class="t-eyebrow">Free y Pro</div>
-<h2 class="t-h2" style="margin:16px 0 16px;max-width:760px">La protección es gratis. Siempre.</h2>
-<p class="t-subtitle" style="margin:0 0 48px;max-width:640px">SeBox Free contiene y limpia igual que Pro. Pro suma análisis y modos avanzados para quien prueba seguido. Al instalar, Pro queda activo 14 días; después sigue como Free si no carga una licencia.</p>
+<div class="t-eyebrow" data-i18n="ed.eyebrow">Free y Pro</div>
+<h2 class="t-h2" style="margin:16px 0 16px;max-width:760px" data-i18n="ed.title">La protección es gratis. Siempre.</h2>
+<p class="t-subtitle" style="margin:0 0 48px;max-width:640px" data-i18n="ed.lead">SeBox Free contiene y limpia igual que Pro. Pro suma análisis y modos avanzados para quien prueba seguido.</p>
 <div class="grid g340" style="margin-bottom:48px">
-<div class="card" style="padding:32px;display:flex;flex-direction:column;gap:16px">
-<h3 class="t-card-title" style="font-size:24px;margin:0">SeBox Free</h3>
-<div style="color:#fff;font-size:40px;font-weight:800;letter-spacing:-0.03em">Gratis</div>
-<p class="t-card-body" style="margin:0">Todo lo necesario para probar algo dudoso y quedarse tranquilo.</p>
-<a href="#descargar" class="btn btn-secondary" style="justify-content:center">Descargar Free</a>
+<div class="card pad32 plan">
+<h3 class="t-card-title" style="font-size:24px">SeBox Free</h3>
+<div class="price" data-i18n="ed.free.price">Gratis</div>
+<p class="t-card-body" data-i18n="ed.free.b">Todo lo necesario para probar algo dudoso y quedarse tranquilo.</p>
+<a href="#descargar" class="btn btn-secondary" style="justify-content:center" data-i18n="ed.free.cta">Descargar Free</a>
 </div>
-<div class="card" style="padding:32px;display:flex;flex-direction:column;gap:16px;border-color:rgba(52,207,190,0.3);background:rgba(52,207,190,0.04)">
-<h3 class="t-card-title" style="font-size:24px;margin:0">SeBox Pro</h3>
-<div style="color:#fff;font-size:40px;font-weight:800;letter-spacing:-0.03em">[PRECIO]</div>
-<p class="t-card-body" style="margin:0">Para quien prueba seguido y quiere entender qué hizo cada programa. El mismo instalador: Pro se prueba 14 días sin registrarse.</p>
-<a href="#descargar" class="btn btn-primary" style="justify-content:center">Probar Pro 14 días</a>
+<div class="card pad32 plan plan-pro">
+<h3 class="t-card-title" style="font-size:24px">SeBox Pro</h3>
+<div class="price">[PRECIO]</div>
+<p class="t-card-body" data-i18n="ed.pro.b">Para quien prueba seguido y quiere entender qué hizo cada programa. Es el mismo instalador: Pro se activa con una licencia, sin reinstalar.</p>
+<a href="#descargar" class="btn btn-primary" style="justify-content:center" data-i18n="ed.pro.cta">Obtener Pro</a>
 </div>
 </div>
 <div style="overflow-x:auto;border:1px solid rgba(255,255,255,0.09);border-radius:16px">
 <table style="width:100%;border-collapse:collapse;min-width:620px;color:rgba(255,255,255,0.75)">
-<caption style="position:absolute;left:-9999px">Funciones de SeBox Free y SeBox Pro</caption>
-<thead><tr class="row"><th scope="col" style="color:#fff">Función</th><th scope="col" style="color:#fff">Free</th><th scope="col" style="color:#34CFBE">Pro</th></tr></thead>
+<caption class="sr" data-i18n="ed.t.caption">Funciones de SeBox Free y SeBox Pro</caption>
+<thead><tr class="row"><th scope="col" style="color:#fff" data-i18n="ed.t.h1">Función</th><th scope="col" style="color:#fff">Free</th><th scope="col" style="color:#34CFBE">Pro</th></tr></thead>
 <tbody>
-<tr class="row"><td>Corte de red, cuenta de prueba, intérpretes bloqueados</td><td>Sí</td><td>Sí</td></tr>
-<tr class="row"><td>Doble clic aislado y documentos dudosos aislados</td><td>Sí</td><td>Sí</td></tr>
-<tr class="row"><td>Limpieza de arranques, revisión y cuarentena</td><td>Sí</td><td>Sí</td></tr>
-<tr class="row"><td>Botón de pánico y recuperación</td><td>Sí</td><td>Sí</td></tr>
-<tr class="row"><td>Escritorio aparte: lo aislado no ve su pantalla ni su portapapeles</td><td>Sí</td><td>Sí</td></tr>
-<tr class="row"><td>Escaneo con Defender y enlace a VirusTotal</td><td>Sí</td><td>Sí</td></tr>
-<tr class="row"><td>Resumen con las señales de peligro principales</td><td>Sí</td><td>Sí</td></tr>
-<tr class="row"><td>Historial de sesiones</td><td>Últimas 5</td><td>Completo</td></tr>
-<tr class="row"><td>Línea de tiempo "Qué hizo" y captura en vivo completa</td><td>—</td><td>Sí</td></tr>
-<tr class="row"><td>Agrupar por programa e informe HTML</td><td>—</td><td>Sí</td></tr>
-<tr class="row"><td>Listas propias: confiar, aislar o bloquear siempre</td><td>—</td><td>Sí</td></tr>
-<tr class="row"><td>Windows Sandbox y VirtualBox</td><td>—</td><td>Sí</td></tr>
-<tr class="row"><td>Excepción de Internet temporal</td><td>—</td><td>Sí</td></tr>
-<tr class="row"><td>Varios programas aislados a la vez desde la ventana</td><td>Uno</td><td>Varios</td></tr>
+<tr class="row"><td data-i18n="ed.t.r1">Cuenta de prueba, intérpretes bloqueados y corte de red</td><td data-i18n="yes">Sí</td><td data-i18n="yes">Sí</td></tr>
+<tr class="row"><td data-i18n="ed.t.r2">Doble clic aislado y documentos dudosos aislados</td><td data-i18n="yes">Sí</td><td data-i18n="yes">Sí</td></tr>
+<tr class="row"><td data-i18n="ed.t.r3">Terminal aislada: cada comando pasa por su aprobación</td><td data-i18n="yes">Sí</td><td data-i18n="yes">Sí</td></tr>
+<tr class="row"><td data-i18n="ed.t.r4">Limpieza de arranques, revisión y cuarentena</td><td data-i18n="yes">Sí</td><td data-i18n="yes">Sí</td></tr>
+<tr class="row"><td data-i18n="ed.t.r5">Botón de pánico y recuperación</td><td data-i18n="yes">Sí</td><td data-i18n="yes">Sí</td></tr>
+<tr class="row"><td data-i18n="ed.t.r6">Escritorio aparte: lo aislado no ve su pantalla ni su portapapeles</td><td data-i18n="yes">Sí</td><td data-i18n="yes">Sí</td></tr>
+<tr class="row"><td data-i18n="ed.t.r7">Escaneo con Defender y consulta en una base de datos de virus</td><td data-i18n="yes">Sí</td><td data-i18n="yes">Sí</td></tr>
+<tr class="row"><td data-i18n="ed.t.r8">Resumen con las señales de peligro principales</td><td data-i18n="yes">Sí</td><td data-i18n="yes">Sí</td></tr>
+<tr class="row"><td data-i18n="ed.t.r9">Historial de sesiones</td><td data-i18n="ed.t.last5">Últimas 5</td><td data-i18n="ed.t.full">Completo</td></tr>
+<tr class="row"><td data-i18n="ed.t.r10">Línea de tiempo «Qué hizo» y captura en vivo completa</td><td>—</td><td data-i18n="yes">Sí</td></tr>
+<tr class="row"><td data-i18n="ed.t.r11">Agrupar por programa e informe HTML</td><td>—</td><td data-i18n="yes">Sí</td></tr>
+<tr class="row"><td data-i18n="ed.t.r12">Listas propias: confiar, aislar o bloquear siempre</td><td>—</td><td data-i18n="yes">Sí</td></tr>
+<tr class="row"><td data-i18n="ed.t.r13">Windows Sandbox y VirtualBox, preparados por SeBox</td><td>—</td><td data-i18n="yes">Sí</td></tr>
+<tr class="row"><td data-i18n="ed.t.r14">Abrir Internet unos minutos a mitad de la sesión</td><td>—</td><td data-i18n="yes">Sí</td></tr>
+<tr class="row"><td data-i18n="ed.t.r15">Varios programas aislados a la vez desde la ventana</td><td data-i18n="ed.t.one">Uno</td><td data-i18n="ed.t.many">Varios</td></tr>
 </tbody>
 </table>
 </div>
@@ -203,24 +213,262 @@
 <section id="descargar" class="wrap" style="padding-top:64px">
 <div class="card" style="padding:40px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
 <div style="flex:1 1 420px;min-width:0">
-<div class="t-eyebrow">Descargar</div>
+<div class="t-eyebrow" data-i18n="dl.eyebrow">Descargar</div>
 <h2 class="t-h2" style="margin:16px 0 16px;font-size:clamp(28px,3vw,40px)">SeBox {{VERSION}}</h2>
-<p class="t-card-body" style="margin:0 0 8px">Windows 10 u 11 (64 bits), .NET Framework 4.7.2 o posterior (viene con Windows) y una cuenta de administrador para instalar.</p>
-<p class="t-card-body" style="margin:0 0 8px">Un solo instalador: empieza como Pro durante 14 días y después sigue como Free.</p>
+<p class="t-card-body" style="margin:0 0 8px" data-i18n="dl.req">Windows 10 u 11 (64 bits), .NET Framework 4.7.2 o posterior (viene con Windows) y una cuenta de administrador para instalar.</p>
+<p class="t-card-body" style="margin:0 0 8px" data-i18n="dl.one">Un solo instalador para Free y Pro, en español e inglés. Pro se activa con una licencia.</p>
 <p class="hash" style="margin:16px 0 0">SHA-256: {{SHA256}}</p>
 </div>
-<a id="boton-descarga" href="descargas/SeBox-setup.exe" class="btn btn-primary" download>Descargar el instalador</a>
+<a id="boton-descarga" href="descargas/SeBox-setup.exe" class="btn btn-primary" download data-i18n="dl.cta">Descargar el instalador</a>
 </div>
 </section>
 </main>
 
 <footer style="border-top:1px solid rgba(255,255,255,0.07)">
 <div style="max-width:1200px;margin:0 auto;padding:48px 24px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;font-size:14px">
-<div style="display:flex;align-items:center;gap:10px;color:#fff;font-weight:800">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34CFBE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 12l3 3 5-6"></path></svg>SeBox</div>
-<p style="margin:0;max-width:640px;color:rgba(255,255,255,0.5)">El programa no envía registros, no descarga código y no abre puertos. La única conexión que inicia es una prueba a 1.1.1.1:443 para comprobar el corte.</p>
-<p style="margin:0;color:rgba(255,255,255,0.5)">© 2026 [TITULAR] · <a href="mailto:[EMAIL]">Contacto</a></p>
+<div class="brand" style="font-size:16px"><img src="sebox-icon.png" width="22" height="22" alt="">SeBox</div>
+<p style="margin:0;max-width:640px;color:rgba(255,255,255,0.5)" data-i18n="foot.privacy">El programa no envía registros, no descarga código y no abre puertos. Cuando usted corta la red, la única conexión que inicia es una prueba a 1.1.1.1:443 para comprobar que sigue cortada.</p>
+<p style="margin:0;color:rgba(255,255,255,0.5)">© 2026 [TITULAR] · <a href="mailto:[EMAIL]" data-i18n="foot.contact">Contacto</a></p>
 </div>
 </footer>
+
+<script src="i18n.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // Textos en inglés. El español es el que está escrito en el HTML (lo lee i18n.js al cargar).
+  var EN = {
+    "meta.title": "SeBox — test the unknown without handing over your PC",
+    "meta.description": "SeBox opens what you don't know in a test account, separate from yours, and when you're done it undoes what it tried to leave installed. For Windows 10 and 11. Protection is free.",
+    "meta.og": "Test mode for Windows 10 and 11. No cloud, no account.",
+    "nav.skip": "Skip to content",
+    "nav.aria": "Main",
+    "nav.lang": "Language",
+    "nav.problem": "The problem",
+    "nav.how": "How it works",
+    "nav.who": "Who it's for",
+    "nav.editions": "Free and Pro",
+    "nav.download": "Download free",
+    "hero.eyebrow": "Test mode for Windows 10 and 11",
+    "hero.title": "Test the unknown without handing over your PC.",
+    "hero.lead": "SeBox opens what you don't know in a test account, separate from yours, and when you're done it undoes what it tried to leave installed. You see what it did and decide what stays.",
+    "hero.cta": "Download SeBox Free",
+    "hero.cta2": "See how it works",
+    "hero.privacy": "The program uses no cloud and no account, and sends nothing anywhere.",
+    "demo.k1": "Network",
+    "demo.locked.pill": "Session active",
+    "demo.locked.v1": "Cut off",
+    "demo.locked.k2": "Isolated",
+    "demo.locked.v2": "3 files",
+    "demo.locked.k3": "Blocked",
+    "demo.locked.v3": "14 attempts",
+    "demo.locked.k4": "Restore point",
+    "demo.locked.v4": "Taken",
+    "demo.locked.l1": "factura_marzo.pdf.exe tried to connect to 203.0.113.7:443 — cut off",
+    "demo.locked.l2": "plugin.exe tried to create a task at sign-in — stopped",
+    "demo.locked.l3": "presupuesto.xlsm tried to open PowerShell — blocked",
+    "demo.reviewing.pill": "Reviewing…",
+    "demo.unlocked.pill": "Unlocked",
+    "demo.unlocked.v1": "Nothing pending",
+    "demo.unlocked.k2": "Quarantined",
+    "demo.unlocked.v2": "1 file",
+    "demo.unlocked.k3": "Cancelled",
+    "demo.unlocked.v3": "1 task",
+    "demo.unlocked.k4": "Kept",
+    "demo.unlocked.v4": "2 files",
+    "demo.unlocked.l1": "factura_marzo.pdf.exe — to quarantine (you can delete it)",
+    "demo.unlocked.l2": "Task “plugin updater” — cancelled",
+    "demo.unlocked.l3": "presupuesto.xlsm and notes.docx — kept",
+    "demo.lock": "Lock",
+    "demo.unlock": "Unlock",
+    "problem.eyebrow": "The problem",
+    "problem.title": "You can't always tell when a file is dangerous. And today's options don't help.",
+    "problem.c1.t": "“The antivirus found nothing”",
+    "problem.c1.b": "That's not the same as “it's safe”. New, packed, or waiting-for-Internet code slips right through.",
+    "problem.c2.t": "A virtual machine is heavy",
+    "problem.c2.b": "Installing it, maintaining it and moving files back and forth takes time. Almost nobody uses one to check an attachment or an installer.",
+    "problem.c3.t": "Windows Sandbox forgets everything",
+    "problem.c3.b": "It needs Windows Pro, Enterprise or Education, and closing it wipes everything. If you made changes you want to keep, you can't.",
+    "problem.c4.t": "The worst comes later",
+    "problem.c4.b": "The real damage is what stays behind: a scheduled task, a service, a DLL hidden next to a program, something waiting for the Internet to come back.",
+    "how.eyebrow": "How it works",
+    "how.title": "Two buttons. SeBox does the rest.",
+    "how.s1.t": "Lock",
+    "how.s1.b": "Takes a snapshot of the system and a restore point, and blocks interpreters and the tools that could undo the lock. You choose whether to cut off the network too: it's recommended, because then nothing leaves your PC.",
+    "how.s2.t": "Test",
+    "how.s2.b": "Open the file with a double-click, as always. Anything that isn't installed opens by itself in a test account that can't see your documents or your browser.",
+    "how.s3.t": "Unlock",
+    "how.s3.b": "Closes the programs still running, cancels new tasks, services and startup entries, and shows you what was created. You decide what to keep, what to quarantine and what to delete.",
+    "how.video.aria": "Video: a SeBox session",
+    "how.video.caption": "A SeBox session in 25 seconds, with the network cut off: the safest way to test. (Video in Spanish.)",
+    "features.eyebrow": "What's included",
+    "features.title": "Containment, cleanup and a clear explanation.",
+    "features.f1.t": "Network cut-off, if you want it",
+    "features.f1.b": "Recommended: cuts TCP, UDP, DNS, IPv4 and IPv6 while you test. If what you're testing needs the Internet, you can leave it on.",
+    "features.f2.t": "Test account",
+    "features.f2.b": "A standard user with no access to your profile. When you're done, you choose: keep it as it is, or empty it to start clean next time.",
+    "features.f3.t": "Interpreters under control",
+    "features.f3.b": "cmd, PowerShell, mshta and scripts stay blocked for what you test. Working with a repository? The isolated terminal shows you each command and only runs it if you approve.",
+    "features.f4.t": "Startup cleanup",
+    "features.f4.b": "Tasks, services, Run keys, BITS, COM and WMI created during the session.",
+    "features.f5.t": "Review with quarantine",
+    "features.f5.b": "For each file: keep it, roll back to the previous version, quarantine or delete. Quarantined files can't run; you decide whether to restore or delete them.",
+    "features.f6.t": "Panic button",
+    "features.f6.b": "Closes everything and cleans up, even if the main window hangs.",
+    "features.f7.t": "What it did, in order",
+    "features.f7.b": "A timeline per program: processes, files, registry and network.",
+    "features.f8.t": "Danger signs",
+    "features.f8.b": "“Tried to read browser passwords”, “encrypted many files in a row”, “imitated a Windows dialog”.",
+    "attack.eyebrow": "Tested against an attacker",
+    "attack.title": "We attack it before anyone else does.",
+    "attack.body": "Before release, every version faces real attacks: hacking techniques actually run against it, real malware, overload to try to freeze the protection, and targeted AI-designed attacks. If something gets through, it's fixed and tested again. The list grows with every version, as new techniques appear.",
+    "attack.n1": "real attack techniques",
+    "attack.n2": "attack fronts: network, data theft, overload…",
+    "attack.more1": "See which →",
+    "attack.more2": "What each one is →",
+    "attack.cta": "How we test SeBox",
+    "who.eyebrow": "Who it's for",
+    "who.title": "For anyone who can't just say “I won't open it”.",
+    "who.c1.t": "Offices and admin staff",
+    "who.c1.b": "The invoice that arrived by email, the PDF from a new supplier, the spreadsheet with macros, or the plugin a client asks you to install.",
+    "who.c2.t": "Developers",
+    "who.c2.b": "An unknown repository, a binary from an issue, an install script. It warns you if something touched your git hooks, your .vscode or your npm packages.",
+    "who.c3.t": "IT support and small businesses",
+    "who.c3.b": "Check the attachment a client sent or the installer an employee asks for, with a report to keep.",
+    "who.c4.t": "Journalists and researchers",
+    "who.c4.b": "Documents and files from sources you don't know, opened without exposing your contacts or your email.",
+    "who.c5.t": "Families",
+    "who.c5.b": "The “installer” someone at home downloaded, opened in an account that can't see anyone's photos or bank.",
+    "who.c6.t": "Teachers and labs",
+    "who.c6.b": "Show what a harmful program does in class, with a tidy record of every step.",
+    "clear.eyebrow": "In plain terms",
+    "clear.title": "How far SeBox goes, and what to do if you want more.",
+    "clear.b1": "SeBox contains and shows you what happened; it doesn't replace your antivirus. It scans what's new with Defender and gives you its fingerprint to look it up in a virus database and learn more.",
+    "clear.b2": "Unsigned downloads can't ask for administrator rights during the session. If you give them to a signed program, that program runs outside the isolation, and SeBox flags it in the summary.",
+    "clear.b3": "Not feeling sure about a file? SeBox sets up Windows Sandbox or VirtualBox for you in one click, for full isolation.",
+    "ed.eyebrow": "Free and Pro",
+    "ed.title": "Protection is free. Always.",
+    "ed.lead": "SeBox Free contains and cleans up just like Pro. Pro adds analysis and advanced modes for people who test often.",
+    "ed.free.price": "Free",
+    "ed.free.b": "Everything you need to test something doubtful and rest easy.",
+    "ed.free.cta": "Download Free",
+    "ed.pro.b": "For people who test often and want to understand what each program did. Same installer: Pro is activated with a license, no reinstall.",
+    "ed.pro.cta": "Get Pro",
+    "ed.t.caption": "SeBox Free and SeBox Pro features",
+    "ed.t.h1": "Feature",
+    "yes": "Yes",
+    "ed.t.r1": "Test account, blocked interpreters and network cut-off",
+    "ed.t.r2": "Isolated double-click and isolated suspicious documents",
+    "ed.t.r3": "Isolated terminal: every command goes through your approval",
+    "ed.t.r4": "Startup cleanup, review and quarantine",
+    "ed.t.r5": "Panic button and recovery",
+    "ed.t.r6": "Separate desktop: isolated programs can't see your screen or clipboard",
+    "ed.t.r7": "Defender scan and lookup in a virus database",
+    "ed.t.r8": "Summary with the main danger signs",
+    "ed.t.r9": "Session history",
+    "ed.t.last5": "Last 5",
+    "ed.t.full": "Full",
+    "ed.t.r10": "“What it did” timeline and full live capture",
+    "ed.t.r11": "Group by program and HTML report",
+    "ed.t.r12": "Your own lists: always trust, isolate or block",
+    "ed.t.r13": "Windows Sandbox and VirtualBox, set up by SeBox",
+    "ed.t.r14": "Open the Internet for a few minutes mid-session",
+    "ed.t.r15": "Several isolated programs at once from the window",
+    "ed.t.one": "One",
+    "ed.t.many": "Several",
+    "dl.eyebrow": "Download",
+    "dl.req": "Windows 10 or 11 (64-bit), .NET Framework 4.7.2 or later (included with Windows) and an administrator account to install.",
+    "dl.one": "One installer for Free and Pro, in English and Spanish. Pro is activated with a license.",
+    "dl.cta": "Download the installer",
+    "foot.privacy": "The program sends no logs, downloads no code and opens no ports. When you cut off the network, the only connection it makes is a test to 1.1.1.1:443 to check it's still cut off.",
+    "foot.contact": "Contact"
+  };
+
+  // Español: estados de la ventana de ejemplo que no están escritos en el HTML.
+  var ES_EXTRA = {
+    "demo.reviewing.pill": "Revisando…",
+    "demo.unlocked.pill": "Desbloqueado",
+    "demo.unlocked.v1": "Sin pendientes",
+    "demo.unlocked.k2": "En cuarentena",
+    "demo.unlocked.v2": "1 archivo",
+    "demo.unlocked.k3": "Cancelado",
+    "demo.unlocked.v3": "1 tarea",
+    "demo.unlocked.k4": "Conservado",
+    "demo.unlocked.v4": "2 archivos",
+    "demo.unlocked.l1": "factura_marzo.pdf.exe — a cuarentena (puede borrarlo)",
+    "demo.unlocked.l2": "Tarea «plugin updater» — cancelada",
+    "demo.unlocked.l3": "presupuesto.xlsm y notas.docx — conservados",
+    "nav.aria": "Principal",
+    "nav.lang": "Idioma",
+    "how.video.aria": "Video: una sesión de SeBox"
+  };
+
+  var t = window.SeBoxI18n.t;
+
+  // ---- Ventana de ejemplo ----
+  var demo = document.getElementById("demo");
+  var state = "locked";
+  var timers = [];
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function slot(id, key) { var el = document.getElementById(id); el.setAttribute("data-i18n", key); el.textContent = t(key); }
+
+  function renderDemo() {
+    var s = state === "reviewing" ? "locked" : state;
+    demo.setAttribute("data-state", state);
+    slot("demo-pill", "demo." + (state === "reviewing" ? "reviewing" : s) + ".pill");
+    slot("demo-v1", "demo." + s + ".v1");
+    slot("demo-k2", "demo." + s + ".k2");
+    slot("demo-v2", "demo." + s + ".v2");
+    slot("demo-k3", "demo." + s + ".k3");
+    slot("demo-v3", "demo." + s + ".v3");
+    slot("demo-k4", "demo." + s + ".k4");
+    slot("demo-v4", "demo." + s + ".v4");
+    var items = document.getElementById("demo-log").children;
+    for (var i = 0; i < items.length; i++) { items[i].setAttribute("data-i18n", "demo." + s + ".l" + (i + 1)); items[i].textContent = t("demo." + s + ".l" + (i + 1)); }
+    document.getElementById("demo-lock").disabled = state !== "unlocked";
+    document.getElementById("demo-unlock").disabled = state !== "locked";
+  }
+
+  function clearTimers() { while (timers.length) { clearTimeout(timers.pop()); } }
+
+  function revealLog() {
+    var items = document.getElementById("demo-log").children;
+    for (var i = 0; i < items.length; i++) { items[i].classList.remove("in"); }
+    if (reduced) { for (var r = 0; r < items.length; r++) { items[r].classList.add("in"); } return; }
+    for (var j = 0; j < items.length; j++) {
+      (function (el, d) { timers.push(setTimeout(function () { el.classList.add("in"); }, d)); })(items[j], 180 + j * 260);
+    }
+  }
+
+  function flash() {
+    demo.classList.remove("flash");
+    void demo.offsetWidth;
+    demo.classList.add("flash");
+  }
+
+  function go(next) {
+    clearTimers();
+    if (next === "unlocked") {
+      state = "reviewing";
+      renderDemo();
+      timers.push(setTimeout(function () { state = "unlocked"; renderDemo(); flash(); revealLog(); }, reduced ? 0 : 900));
+    } else {
+      state = "locked";
+      renderDemo();
+      flash();
+      revealLog();
+    }
+  }
+
+  document.getElementById("demo-unlock").addEventListener("click", function () { go("unlocked"); });
+  document.getElementById("demo-lock").addEventListener("click", function () { go("locked"); });
+
+  window.SeBoxI18n.start({ en: EN, es: ES_EXTRA, onApply: renderDemo });
+  var first = document.getElementById("demo-log").children;
+  for (var f = 0; f < first.length; f++) { first[f].classList.add("in"); }
+})();
+</script>
 </body>
 </html>
