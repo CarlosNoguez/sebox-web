@@ -1,7 +1,7 @@
 # Publica la página en GitHub Pages.
 # - Al hacer push a main, al publicarse una release (la crea el repo del programa con un token) o a mano.
 # - Agrega el instalador de la última release ESTABLE de ESTE repo: las pre-releases no salen.
-# - Sin instalador, el botón queda en "Próximamente". Sin video, se quita su bloque.
+# - Sin instalador, el botón queda en "Próximamente". El video se publica con el sitio.
 # Requisito: Settings › Pages › Source = "GitHub Actions".
 name: Página
 
@@ -59,16 +59,15 @@ jobs:
             echo "Instalador de $tag, SHA-256 $hash"
           else
             echo "::warning::No hay una release estable con instalador: el botón de descarga queda en 'Próximamente'."
-            sed -i 's#href="descargas/SeBox-setup.exe" class="btn btn-primary" download>Descargar el instalador<#href="\#ediciones" class="btn btn-secondary" aria-disabled="true">Próximamente<#' _sitio/index.html
+            sed -i 's#id="boton-descarga" href="descargas/SeBox-setup.exe" class="btn btn-primary" download data-i18n="dl.cta">Descargar el instalador#id="boton-descarga" href="#ediciones" class="btn btn-secondary" aria-disabled="true" data-i18n="dl.cta">Próximamente#' _sitio/index.html
+            sed -i 's/"dl.cta": "Download the installer"/"dl.cta": "Coming soon"/' _sitio/index.html
             sed -i 's/{{VERSION}}//g; s#<p class="hash"[^<]*{{SHA256}}</p>##' _sitio/index.html
           fi
 
       - name: Video
         run: |
-          if [ ! -f _sitio/media/sebox-demo.mp4 ]; then
-            echo "::notice::Sin video: se quita su bloque."
-            sed -i '/<!-- VIDEO:INICIO/,/<!-- VIDEO:FIN -->/d' _sitio/index.html
-          fi
+          test -f _sitio/media/sebox-demo.mp4
+          test -f _sitio/media/sebox-demo.jpg
 
       - name: Marcadores sin completar
         run: |
