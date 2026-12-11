@@ -59,7 +59,7 @@ jobs:
             echo "Instalador de $tag, SHA-256 $hash"
           else
             echo "::warning::No hay una release estable con instalador: el botón de descarga queda en 'Próximamente'."
-            sed -i 's#id="boton-descarga" href="descargas/SeBox-setup.exe" class="btn btn-primary" download data-i18n="dl.cta">Descargar el instalador#id="boton-descarga" href="#ediciones" class="btn btn-secondary" aria-disabled="true" data-i18n="dl.cta">Próximamente#' _sitio/index.html
+            sed -i 's|id="boton-descarga" href="descargas/SeBox-setup.exe" class="btn btn-primary" download data-i18n="dl.cta">Descargar el instalador|id="boton-descarga" href="#ediciones" class="btn btn-secondary" aria-disabled="true" data-i18n="dl.cta">Próximamente|' _sitio/index.html
             sed -i 's/"dl.cta": "Download the installer"/"dl.cta": "Coming soon"/' _sitio/index.html
             sed -i 's/{{VERSION}}//g; s#<p class="hash"[^<]*{{SHA256}}</p>##' _sitio/index.html
           fi
